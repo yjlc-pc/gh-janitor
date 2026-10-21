@@ -1,0 +1,6 @@
+node_modules/
+.ffprofile/
+shot-*.png
+ff-shot.png
+run.log
+*.log
