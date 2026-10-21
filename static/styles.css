@@ -90,6 +90,7 @@ body {
 
 .icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .sprite { display: none; }
+.lang-btn .label-large { letter-spacing: var(--trk-label); }
 
 /* ---------- App bar ---------- */
 .appbar {

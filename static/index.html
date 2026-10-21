@@ -20,89 +20,91 @@
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6v2h-1v5.6l5.4 8.6A2 2 0 0 1 17.7 22H6.3a2 2 0 0 1-1.7-2.8L10 10.6V5H9zm2 7.7-1.2 2h4.4L13 10.7V5h-2z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zM14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M20 4H4v4h16zM4 20h16V9H4zm6-9h4v2h-4z"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 2 1 21h22zm1 15h-2v2h2zm0-7h-2v5h2z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></symbol>
 </svg>
 
 <header class="appbar">
   <div class="appbar__lead">
-    <h1 class="title-large">仓库清理台</h1>
-    <p class="appbar__sub body-small" id="subtitle">yjlc-pc · 载入中…</p>
+    <h1 class="title-large" data-i18n="app.title">仓库清理台</h1>
+    <p class="appbar__sub body-small" id="subtitle">&nbsp;</p>
   </div>
   <div class="appbar__actions">
-    <label class="dryrun" title="演练模式下只记录，不调用 GitHub 写接口">
+    <label class="dryrun" data-i18n-title="a11y.dryrun" title="演练模式下只记录，不调用 GitHub 写接口">
       <svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>
-      <span class="label-large">演练</span>
+      <span class="label-large" data-i18n="dryrun">演练</span>
       <input type="checkbox" id="dryrun" checked role="switch">
       <span class="switch-track" aria-hidden="true"></span>
     </label>
-    <button class="icon-btn" id="refresh" title="重新拉取仓库列表" aria-label="刷新">
+    <button class="icon-btn lang-btn" id="lang" aria-label="Switch language">
+      <span class="label-large" id="lang-label">EN</span>
+    </button>
+    <button class="icon-btn" id="refresh" data-i18n-title="a11y.refresh" aria-label="refresh">
       <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
     </button>
-    <button class="icon-btn" id="theme" title="切换深色 / 浅色" aria-label="切换主题">
+    <button class="icon-btn" id="theme" data-i18n-title="a11y.theme" aria-label="theme">
       <svg class="icon" aria-hidden="true"><use href="#i-moon" id="theme-icon"/></svg>
     </button>
   </div>
 </header>
 
 <div class="shell">
-  <nav class="rail" aria-label="分类筛选">
+  <nav class="rail" aria-label="filters">
     <button class="rail__item is-active" data-filter="all">
       <svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>
-      <span class="label-medium">全部</span><span class="rail__count label-small" data-count="all">–</span>
+      <span class="label-medium" data-i18n="filters.all">全部</span><span class="rail__count label-small" data-count="all">–</span>
     </button>
     <button class="rail__item" data-filter="active">
       <span class="dot dot--active" aria-hidden="true"></span>
-      <span class="label-medium">活跃</span><span class="rail__count label-small" data-count="active">–</span>
+      <span class="label-medium" data-i18n="filters.active">活跃</span><span class="rail__count label-small" data-count="active">–</span>
     </button>
     <button class="rail__item" data-filter="stalled">
       <span class="dot dot--stalled" aria-hidden="true"></span>
-      <span class="label-medium">停摆</span><span class="rail__count label-small" data-count="stalled">–</span>
+      <span class="label-medium" data-i18n="filters.stalled">停摆</span><span class="rail__count label-small" data-count="stalled">–</span>
     </button>
     <button class="rail__item" data-filter="abandoned">
       <span class="dot dot--abandoned" aria-hidden="true"></span>
-      <span class="label-medium">久弃</span><span class="rail__count label-small" data-count="abandoned">–</span>
+      <span class="label-medium" data-i18n="filters.abandoned">久弃</span><span class="rail__count label-small" data-count="abandoned">–</span>
     </button>
     <button class="rail__item" data-filter="empty">
       <span class="dot dot--empty" aria-hidden="true"></span>
-      <span class="label-medium">空壳</span><span class="rail__count label-small" data-count="empty">–</span>
+      <span class="label-medium" data-i18n="filters.empty">空壳</span><span class="rail__count label-small" data-count="empty">–</span>
     </button>
     <button class="rail__item" data-filter="archived">
       <span class="dot dot--archived" aria-hidden="true"></span>
-      <span class="label-medium">已归档</span><span class="rail__count label-small" data-count="archived">–</span>
+      <span class="label-medium" data-i18n="filters.archived">已归档</span><span class="rail__count label-small" data-count="archived">–</span>
     </button>
   </nav>
 
   <main class="content">
-    <div class="chips" id="chips" role="tablist" aria-label="分类筛选"></div>
+    <div class="chips" id="chips" role="tablist" aria-label="filters"></div>
 
     <section class="summary" id="summary" aria-live="polite"></section>
 
     <div class="list" id="list"></div>
     <div class="empty" id="empty" hidden>
-      <h2 class="headline-small">这里没有仓库</h2>
-      <p class="body-medium">当前筛选条件下没有匹配项。</p>
+      <h2 class="headline-small" data-i18n="empty.title">这里没有仓库</h2>
+      <p class="body-medium" data-i18n="empty.desc">当前筛选条件下没有匹配项。</p>
     </div>
   </main>
 </div>
 
 <footer class="actionbar" id="actionbar">
   <div class="actionbar__info">
-    <span class="label-large" id="sel-count">未选择</span>
+    <span class="label-large" id="sel-count" data-i18n="actionbar.none">未选择</span>
     <span class="chip chip--mode" id="mode-chip">
       <svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>
-      <span class="label-medium">演练模式</span>
+      <span class="label-medium" data-i18n="dryrunOn">演练模式</span>
     </span>
   </div>
   <div class="actionbar__buttons">
     <button class="btn btn--tonal" data-batch="archive" disabled>
-      <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>归档
+      <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span data-i18n="action.archive">归档</span>
     </button>
     <button class="btn btn--tonal" data-batch="private" disabled>
-      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>转私有
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="action.private">转私有</span>
     </button>
     <button class="btn btn--danger" data-batch="delete" disabled>
-      <svg class="icon" aria-hidden="true"><use href="#i-delete"/></svg>删除
+      <svg class="icon" aria-hidden="true"><use href="#i-delete"/></svg><span data-i18n="action.delete">删除</span>
     </button>
   </div>
 </footer>
@@ -117,8 +119,8 @@
     <input type="text" id="dlg-input" autocomplete="off" spellcheck="false">
   </label>
   <div class="dialog__actions">
-    <button class="btn btn--text" id="dlg-cancel">取消</button>
-    <button class="btn btn--filled" id="dlg-ok">确认</button>
+    <button class="btn btn--text" id="dlg-cancel" data-i18n="dialog.cancel">取消</button>
+    <button class="btn btn--filled" id="dlg-ok"></button>
   </div>
 </div>
 
